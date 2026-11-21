@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{/* Seznam všech článků (a článků se štítkem), seskupený podle roku */}}
+<h1 class="nadpis-stranky">
+  {{ if eq .Kind "term" }}Štítek: {{ .Title }}{{ else }}{{ .Title }}{{ end }}
+</h1>
+{{ .Content }}
+
+{{ range .Pages.GroupByDate "2006" }}
+  <h2 class="rok">{{ .Key }}</h2>
+  <ul class="archiv">
+    {{ range .Pages }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2. 1." }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}
+{{ end }}

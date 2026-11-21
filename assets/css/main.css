@@ -1,0 +1,208 @@
+/* ===== Barvy a písmo – tady se dá design snadno doladit ===== */
+:root {
+  --pozadi: #fbfaf7;
+  --text: #2b2a28;
+  --tlumeny: #75706a;
+  --akcent: #a65a32;
+  --linka: #e9e4db;
+  --karta: #ffffff;
+  --pismo: "Literata", Georgia, "Times New Roman", serif;
+  --pismo-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sirka: 50rem;   /* šířka celého webu – vše je zarovnané na stejný okraj */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font-family: var(--pismo);
+  font-size: 1.125rem;
+  line-height: 1.75;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--akcent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+main {
+  max-width: var(--sirka);
+  margin: 0 auto;
+  padding: 0 1rem 4rem;
+}
+
+/* ===== Hlavička a patička ===== */
+.hlavicka {
+  max-width: var(--sirka);
+  margin: 0 auto;
+  padding: 1.75rem 1rem 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--pismo-ui);
+}
+.logo { font-family: var(--pismo); font-weight: 700; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.hlavicka nav a { color: var(--tlumeny); text-decoration: none; font-size: 0.95rem; }
+.hlavicka nav a:hover { color: var(--akcent); }
+
+.paticka {
+  max-width: var(--sirka);
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  border-top: 1px solid var(--linka);
+  color: var(--tlumeny);
+  font-family: var(--pismo-ui);
+  font-size: 0.85rem;
+}
+.paticka a { color: inherit; }
+
+/* ===== Úvodní stránka ===== */
+.o-mne {
+  max-width: var(--sirka);
+  margin: 0 auto 3.5rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+.o-mne-foto { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.o-mne-text p { margin: 0.4rem 0; }
+.o-mne-text h1 { margin: 0; font-size: 1.9rem; line-height: 1.25; }
+
+.nadpis-sekce {
+  font-family: var(--pismo-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tlumeny);
+  margin: 0 0 1.25rem;
+}
+
+.karty {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 1.75rem;
+}
+.karta {
+  display: block;
+  background: var(--karta);
+  border-radius: 10px;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(60, 50, 40, 0.06), 0 4px 16px rgba(60, 50, 40, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.karta:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(60, 50, 40, 0.08), 0 10px 28px rgba(60, 50, 40, 0.09); }
+.karta img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
+.karta-text { padding: 1rem 1.25rem 1.35rem; }
+.karta time { font-family: var(--pismo-ui); font-size: 0.8rem; color: var(--tlumeny); }
+.karta h3 { margin: 0.2rem 0 0.4rem; font-size: 1.25rem; line-height: 1.3; }
+.karta p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--tlumeny); }
+
+.vsechny { text-align: center; margin-top: 2.5rem; font-family: var(--pismo-ui); }
+
+/* ===== Seznam článků ===== */
+.nadpis-stranky { max-width: var(--sirka); margin: 0 auto 1.5rem; font-size: 2rem; line-height: 1.25; }
+.rok {
+  max-width: var(--sirka);
+  margin: 2.5rem auto 0.5rem;
+  font-family: var(--pismo-ui);
+  font-size: 0.9rem;
+  color: var(--tlumeny);
+}
+.archiv { max-width: var(--sirka); margin: 0 auto; padding: 0; list-style: none; }
+.archiv li { display: flex; gap: 1rem; padding: 0.45rem 0; border-bottom: 1px solid var(--linka); }
+.archiv time { font-family: var(--pismo-ui); font-size: 0.85rem; color: var(--tlumeny); min-width: 3.5rem; padding-top: 0.2rem; }
+.archiv a { color: var(--text); text-decoration: none; }
+.archiv a:hover { color: var(--akcent); }
+
+/* ===== Štítky ===== */
+.stitky { list-style: none; padding: 0; margin: 0.75rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; font-family: var(--pismo-ui); font-size: 0.8rem; }
+.stitky a { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 99px; background: #f1ece4; color: var(--tlumeny); text-decoration: none; }
+.stitky a:hover { background: var(--akcent); color: #fff; }
+.stitky-velke { max-width: var(--sirka); margin: 0 auto; font-size: 1rem; }
+.stitky-velke span { opacity: 0.6; margin-left: 0.2rem; }
+
+/* ===== Článek ===== */
+.clanek-hlavicka { max-width: var(--sirka); margin: 0 auto 2rem; }
+.clanek-hlavicka h1 { font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.2; margin: 0 0 0.5rem; letter-spacing: -0.01em; }
+.meta { font-family: var(--pismo-ui); font-size: 0.9rem; color: var(--tlumeny); margin: 0; }
+
+.obalka-clanku { max-width: var(--sirka); margin: 0 auto 2.5rem; }
+.obalka-clanku img { width: 100%; border-radius: 10px; }
+
+.obsah > * { max-width: var(--sirka); margin-left: auto; margin-right: auto; }
+.obsah h2 { font-size: 1.6rem; line-height: 1.3; margin-top: 2.5rem; }
+.obsah h3 { font-size: 1.25rem; margin-top: 2rem; }
+.obsah blockquote { border-left: 3px solid var(--akcent); margin-top: 1.5rem; margin-bottom: 1.5rem; padding: 0 0 0 1.25rem; color: var(--tlumeny); font-style: italic; }
+.obsah hr { border: 0; text-align: center; margin: 2.5rem auto; }
+.obsah hr::after { content: "· · ·"; color: var(--tlumeny); letter-spacing: 0.5em; }
+
+/* Fotky v textu */
+.obsah > figure.obrazek { max-width: var(--sirka); margin: 2.25rem auto; }
+.obrazek img { border-radius: 8px; margin: 0 auto; }
+.obrazek figcaption { text-align: center; font-family: var(--pismo-ui); font-size: 0.85rem; color: var(--tlumeny); margin-top: 0.6rem; }
+
+/* Galerie */
+.obsah > .galerie {
+  max-width: var(--sirka);
+  margin: 2.5rem auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: 0.5rem;
+}
+.galerie a { display: block; overflow: hidden; border-radius: 6px; }
+.galerie img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.3s ease, opacity 0.3s ease; }
+.galerie a:hover img { transform: scale(1.04); opacity: 0.92; }
+
+/* Předchozí / další článek */
+.dalsi-clanky {
+  max-width: var(--sirka);
+  margin: 4rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linka);
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.dalsi-clanky a { color: var(--text); text-decoration: none; max-width: 48%; line-height: 1.4; }
+.dalsi-clanky a:hover { color: var(--akcent); }
+.dalsi-clanky span { display: block; font-family: var(--pismo-ui); font-size: 0.8rem; color: var(--tlumeny); margin-bottom: 0.2rem; }
+.dalsi-clanky .starsi { margin-left: auto; text-align: right; }
+
+/* ===== Lightbox (zvětšená fotka) ===== */
+.lb {
+  position: fixed; inset: 0; z-index: 100;
+  background: rgba(20, 18, 16, 0.94);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+  touch-action: pan-y;
+}
+.lb.otevreno { opacity: 1; pointer-events: auto; }
+.lb img { max-width: 94vw; max-height: 86vh; object-fit: contain; border-radius: 4px; }
+.lb-popisek { color: #ddd; font-family: var(--pismo-ui); font-size: 0.9rem; margin-top: 0.8rem; min-height: 1.2em; text-align: center; padding: 0 1rem; }
+.lb button {
+  position: absolute; background: none; border: 0; color: #fff; opacity: 0.7;
+  font-size: 2.2rem; line-height: 1; padding: 1rem; cursor: pointer; font-family: var(--pismo-ui);
+}
+.lb button:hover { opacity: 1; }
+.lb-zavrit { top: 0.25rem; right: 0.5rem; }
+.lb-predchozi { left: 0.25rem; top: 50%; transform: translateY(-50%); }
+.lb-dalsi { right: 0.25rem; top: 50%; transform: translateY(-50%); }
+.lb-pocet { position: absolute; top: 1.1rem; left: 1.25rem; color: #aaa; font-family: var(--pismo-ui); font-size: 0.85rem; }
+
+/* ===== Mobil ===== */
+@media (max-width: 600px) {
+  body { font-size: 1.0625rem; }
+  .hlavicka { padding: 1.25rem 1rem 1.75rem; }
+  .o-mne { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .o-mne-foto { width: 96px; height: 96px; }
+  .obsah > .galerie { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
+  .lb-predchozi, .lb-dalsi { display: none; }
+}

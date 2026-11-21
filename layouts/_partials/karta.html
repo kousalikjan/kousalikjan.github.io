@@ -1,0 +1,11 @@
+<a class="karta" href="{{ .RelPermalink }}">
+  {{ with partial "obalka.html" . }}
+    {{ $n := .Fill "800x500 Smart webp q78" }}
+    <img src="{{ $n.RelPermalink }}" width="{{ $n.Width }}" height="{{ $n.Height }}" alt="" loading="lazy">
+  {{ end }}
+  <div class="karta-text">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+    <h3>{{ .Title }}</h3>
+    <p>{{ .Params.popis | default .Summary | plainify | truncate 140 }}</p>
+  </div>
+</a>

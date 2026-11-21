@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="o-mne">
+  {{ with .Resources.GetMatch "foto.*" }}
+    {{ $f := . | images.Filter images.AutoOrient }}
+    {{ $f = $f.Fill "240x240 Smart webp q80" }}
+    <img class="o-mne-foto" src="{{ $f.RelPermalink }}" width="120" height="120" alt="">
+  {{ end }}
+  <div class="o-mne-text">{{ .Content }}</div>
+</section>
+
+{{ $clanky := where site.RegularPages "Section" "clanky" }}
+<h2 class="nadpis-sekce">Nejnovější články</h2>
+<div class="karty">
+  {{ range first 6 $clanky }}
+    {{ partial "karta.html" . }}
+  {{ end }}
+</div>
+
+{{ if gt (len $clanky) 6 }}
+  <p class="vsechny"><a href="{{ (site.GetPage "/clanky").RelPermalink }}">Všechny články →</a></p>
+{{ end }}
+{{ end }}

@@ -1,0 +1,33 @@
+baseURL = "https://example.org/"   # při buildu na GitHubu se nastaví automaticky
+locale = "cs"
+defaultContentLanguage = "cs"
+title = "Honzova dobrodružství"
+enableRobotsTXT = true
+removePathAccents = true   # adresy bez diakritiky
+
+[params]
+  # Krátký popis webu pro vyhledávače a náhledy při sdílení
+  popis = "Poznámky a články z mých cest."
+  # Název účtu na GoatCounter (např. "mujblog" pro mujblog.goatcounter.com).
+  # Dokud je prázdné, žádné měření se nevkládá.
+  goatcounter = ""
+
+[taxonomies]
+  stitek = "stitky"
+
+[markup.goldmark.parser]
+  # Obrázek na samostatném řádku se vykreslí jako <figure> s popiskem
+  wrapStandAloneImageWithinParagraph = false
+
+[imaging]
+  resampleFilter = "Lanczos"
+  [imaging.jpeg]
+    quality = 82
+  [imaging.webp]
+    quality = 82
+
+[outputs]
+  home = ["html"]
+  section = ["html"]
+  taxonomy = ["html"]
+  term = ["html"]

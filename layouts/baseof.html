@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  {{ $popis := .Params.popis | default .Summary | default site.Params.popis | plainify | truncate 160 }}
+  <meta name="description" content="{{ $popis }}">
+  <meta property="og:title" content="{{ .Title | default site.Title }}">
+  <meta property="og:description" content="{{ $popis }}">
+  {{ with partial "obalka.html" . }}<meta property="og:image" content="{{ (.Fill "1200x630 Smart q80").Permalink }}">{{ end }}
+  <link rel="preconnect" href="https://fonts.bunny.net">
+  <link rel="stylesheet" href="https://fonts.bunny.net/css?family=literata:400,400i,600,700&display=swap">
+  {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+</head>
+<body>
+  <header class="hlavicka">
+    <a class="logo" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+    <nav><a href="{{ (site.GetPage "/clanky").RelPermalink }}">Články</a></nav>
+  </header>
+
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="paticka">
+    © {{ now.Year }} {{ site.Title }}
+  </footer>
+
+  {{ $js := resources.Get "js/lightbox.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+  {{ partial "goatcounter.html" . }}
+</body>
+</html>

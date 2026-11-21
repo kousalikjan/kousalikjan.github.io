@@ -1,0 +1,19 @@
+{{/* Obrázky vložené v textu: ![Popisek](fotka.jpg) – zmenší se a otevřou se po kliknutí */}}
+{{ $res := .PageInner.Resources.Get .Destination }}
+{{ if and $res (eq $res.MediaType.MainType "image") (ne $res.MediaType.SubType "svg") }}
+  {{ $img := $res | images.Filter images.AutoOrient }}
+  {{ $stredni := $img.Fit "1400x1400 webp" }}
+  {{ $velky := $img.Fit "2000x2000 webp" }}
+  {{ $odkaz := printf `<a href="%s" data-lightbox data-w="%d" data-h="%d" data-popisek="%s"><img src="%s" width="%d" height="%d" alt="%s" loading="lazy"></a>`
+      $velky.RelPermalink $velky.Width $velky.Height (.Text | htmlEscape) $stredni.RelPermalink $stredni.Width $stredni.Height (.Text | htmlEscape) }}
+  {{ if .IsBlock }}
+    <figure class="obrazek">
+      {{ $odkaz | safeHTML }}
+      {{ with .Text }}<figcaption>{{ . }}</figcaption>{{ end }}
+    </figure>
+  {{ else }}
+    <span class="obrazek">{{ $odkaz | safeHTML }}</span>
+  {{ end }}
+{{ else }}
+  <img src="{{ .Destination | safeURL }}" alt="{{ .Text }}" loading="lazy">
+{{ end }}

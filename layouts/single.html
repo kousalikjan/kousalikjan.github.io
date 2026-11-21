@@ -1,0 +1,40 @@
+{{ define "main" }}
+<article class="clanek">
+  <header class="clanek-hlavicka">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      · {{ .ReadingTime }} min čtení
+    </p>
+    {{ with .GetTerms "stitky" }}
+      <ul class="stitky">
+        {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+      </ul>
+    {{ end }}
+  </header>
+
+  {{ with .Params.cover }}
+    {{ with $.Resources.Get . }}
+      {{ $img := . | images.Filter images.AutoOrient }}
+      {{ $velky := $img.Fit "2000x2000 webp" }}
+      {{ $stredni := $img.Fit "1100x1100 webp" }}
+      <figure class="obalka-clanku">
+        <a href="{{ $velky.RelPermalink }}" data-lightbox data-w="{{ $velky.Width }}" data-h="{{ $velky.Height }}">
+          <img src="{{ $stredni.RelPermalink }}" srcset="{{ $stredni.RelPermalink }} 1100w, {{ $velky.RelPermalink }} 2000w" sizes="(max-width: 960px) 100vw, 960px" width="{{ $stredni.Width }}" height="{{ $stredni.Height }}" alt="">
+        </a>
+      </figure>
+    {{ end }}
+  {{ end }}
+
+  <div class="obsah">
+    {{ .Content }}
+  </div>
+</article>
+
+{{/* Odkazy na předchozí a další článek */}}
+{{ $clanky := where site.RegularPages "Section" "clanky" }}
+<nav class="dalsi-clanky">
+  {{ with $clanky.Next . }}<a class="novejsi" href="{{ .RelPermalink }}"><span>← Novější</span>{{ .Title }}</a>{{ end }}
+  {{ with $clanky.Prev . }}<a class="starsi" href="{{ .RelPermalink }}"><span>Starší →</span>{{ .Title }}</a>{{ end }}
+</nav>
+{{ end }}

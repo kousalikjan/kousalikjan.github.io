@@ -1,0 +1,19 @@
+{{/*
+  Galerie fotek z článku.
+    {{< galerie >}}             – všechny fotky ve složce článku (seřazené podle názvu)
+    {{< galerie "galerie/*" >}} – jen fotky z podsložky galerie/
+*/}}
+{{ $vzor := .Get 0 | default "*" }}
+<div class="galerie">
+  {{ range .Page.Resources.Match $vzor }}
+    {{ if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") }}
+      {{ $img := . | images.Filter images.AutoOrient }}
+      {{ $nahled := $img.Fill "600x600 Smart webp q75" }}
+      {{ $velky := $img.Fit "2000x2000 webp" }}
+      {{ $popisek := cond (eq .Title .Name) "" .Title }}
+      <a href="{{ $velky.RelPermalink }}" data-lightbox data-w="{{ $velky.Width }}" data-h="{{ $velky.Height }}"{{ with $popisek }} data-popisek="{{ . }}"{{ end }}>
+        <img src="{{ $nahled.RelPermalink }}" width="300" height="300" alt="{{ $popisek }}" loading="lazy">
+      </a>
+    {{ end }}
+  {{ end }}
+</div>

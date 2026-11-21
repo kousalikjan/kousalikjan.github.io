@@ -1,0 +1,6 @@
+{{/* Vrátí obrázek obálky: z parametru "cover", jinak první fotku v článku. */}}
+{{ $img := false }}
+{{ with .Params.cover }}{{ $img = $.Resources.Get . }}{{ end }}
+{{ if not $img }}{{ range first 1 (.Resources.ByType "image") }}{{ $img = . }}{{ end }}{{ end }}
+{{ if $img }}{{ $img = $img | images.Filter images.AutoOrient }}{{ end }}
+{{ return $img }}
