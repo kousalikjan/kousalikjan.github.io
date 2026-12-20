@@ -11,6 +11,8 @@
   <meta property="og:title" content="{{ .Title | default site.Title }}">
   <meta property="og:description" content="{{ $popis }}">
   {{ with partial "obalka.html" . }}<meta property="og:image" content="{{ (.Fill "1200x630 Smart q80").Permalink }}">{{ end }}
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
   <link rel="preconnect" href="https://fonts.bunny.net">
   <link rel="stylesheet" href="https://fonts.bunny.net/css?family=literata:400,400i,600,700&display=swap">
   {{ $css := resources.Get "css/main.css" | minify | fingerprint }}
@@ -33,7 +35,7 @@
   </main>
 
   <footer class="paticka">
-    © {{ now.Year }} {{ site.Title }}
+    {{ partial "odber.html" . }}
   </footer>
 
   <script>
@@ -46,6 +48,10 @@
   </script>
   {{ $js := resources.Get "js/lightbox.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" defer></script>
+  {{ if site.Params.odber }}
+    {{ $odber := resources.Get "js/odber.js" | minify | fingerprint }}
+    <script src="{{ $odber.RelPermalink }}" defer></script>
+  {{ end }}
   {{ partial "goatcounter.html" . }}
 </body>
 </html>

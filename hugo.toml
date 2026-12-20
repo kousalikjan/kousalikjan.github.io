@@ -1,7 +1,7 @@
 baseURL = "https://example.org/"   # při buildu na GitHubu se nastaví automaticky
 locale = "cs"
 defaultContentLanguage = "cs"
-title = "Honzova dobrodružství"
+title = "conejdál"
 enableRobotsTXT = true
 removePathAccents = true   # adresy bez diakritiky
 
@@ -11,6 +11,9 @@ removePathAccents = true   # adresy bez diakritiky
   # Název účtu na GoatCounter (např. "mujblog" pro mujblog.goatcounter.com).
   # Dokud je prázdné, žádné měření se nevkládá.
   goatcounter = ""
+  # Adresa Google Apps Scriptu (končí na /exec), kam se ukládají e-maily z patičky.
+  # Dokud je prázdná, formulář k odběru se nezobrazuje.
+  odber = "https://script.google.com/macros/s/AKfycbyo5XJT47tPGlgvkTUCfOuinKJSC9_x3cT2QPPLeIz9SgCE34VnGzie1wxbX9FGCYEqpw/exec"
 
 [taxonomies]
   stitek = "stitky"

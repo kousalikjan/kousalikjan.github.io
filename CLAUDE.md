@@ -13,4 +13,5 @@
 - Články = page bundles v `content/clanky/<nazev>/index.md` + fotky vedle; galerie shortcode `galerie`, lightbox ve vanilla JS
 - Taxonomie jen štítky (`stitky`), jen čeština
 - Statistiky: GoatCounter (`params.goatcounter` v hugo.toml), písmo Literata přes Bunny Fonts
+- Odběr: formulář v patičce (`_partials/odber.html`, `assets/js/odber.js`), e-maily do Google Tabulky přes Apps Script (`params.odber`), rozesílání ručně přes Resend Broadcasts z conejdal.cz
 - Design: maximálně jednoduchý, bez složitých menu

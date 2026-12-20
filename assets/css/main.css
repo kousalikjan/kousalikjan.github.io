@@ -106,6 +106,40 @@ main {
   font-size: 0.85rem;
 }
 .paticka a { color: inherit; }
+/* na článcích je čára už nad odkazy na další články */
+body:has(.dalsi-clanky) .paticka { border-top: 0; }
+body:has(.dalsi-clanky) main { padding-bottom: 1.5rem; }
+body:has(.dalsi-clanky) .paticka { padding-top: 1rem; }
+
+/* Odběr v patičce */
+.odber { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.odber input[type="email"] {
+  width: 13rem; padding: 0.35rem 0.6rem;
+  font: inherit; color: var(--text); background: var(--karta);
+  border: 1px solid var(--linka); border-radius: 6px;
+}
+.odber input[type="email"]:focus { outline: 0; border-color: var(--akcent); }
+.odber button {
+  padding: 0.35rem 0.8rem;
+  font: inherit; color: var(--pozadi); background: var(--akcent);
+  border: 0; border-radius: 6px; cursor: pointer;
+}
+.odber button:hover { opacity: 0.88; }
+.odber button { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; }
+.odber button:disabled { cursor: default; }
+.odber-kolecko {
+  display: none; width: 0.8rem; height: 0.8rem;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: odber-toceni 0.7s linear infinite;
+}
+.odber.odesila .odber-kolecko { display: inline-block; }
+.odber.odesila input[type="email"] { color: var(--tlumeny); }
+.odber.ma-chybu input[type="email"] { border-color: var(--akcent); }
+.odber-chyba { flex-basis: 100%; margin: 0; color: var(--akcent); }
+.odber-chyba:empty { display: none; }
+@keyframes odber-toceni { to { transform: rotate(360deg); } }
+.odber-past { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.odber-diky { margin: 0; }
 
 /* ===== Úvodní stránka ===== */
 .o-mne {

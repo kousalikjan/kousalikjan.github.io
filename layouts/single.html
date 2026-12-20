@@ -33,8 +33,10 @@
 
 {{/* Odkazy na předchozí a další článek */}}
 {{ $clanky := where site.RegularPages "Section" "clanky" }}
+{{ if or ($clanky.Next .) ($clanky.Prev .) }}
 <nav class="dalsi-clanky">
   {{ with $clanky.Next . }}<a class="novejsi" href="{{ .RelPermalink }}"><span>← Novější</span>{{ .Title }}</a>{{ end }}
   {{ with $clanky.Prev . }}<a class="starsi" href="{{ .RelPermalink }}"><span>Starší →</span>{{ .Title }}</a>{{ end }}
 </nav>
+{{ end }}
 {{ end }}

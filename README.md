@@ -1,4 +1,4 @@
-# Honzova dobrodružství
+# conejdál
 
 Osobní blog postavený na [Hugo](https://gohugo.io). Po `git push` do větve `main` se sám sestaví a nasadí na GitHub Pages.
 

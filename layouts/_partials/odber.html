@@ -1,0 +1,13 @@
+{{/* Přihlášení k odběru v patičce. E-maily se ukládají do Google Tabulky
+     přes Google Apps Script (adresa v `params.odber` v hugo.toml).
+     Dokud je adresa prázdná, formulář se nezobrazuje. */}}
+{{ with site.Params.odber }}
+<form class="odber" action="{{ . }}" method="post">
+  <label for="odber-email">Chceš dostat email, až vyjde nový článek?</label>
+  <input type="email" name="email" id="odber-email" placeholder="tvuj@email.cz" autocomplete="email" required aria-describedby="odber-chyba">
+  {{/* past na roboty – člověk toto pole nevidí */}}
+  <input class="odber-past" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit"><span class="odber-kolecko" aria-hidden="true"></span><span class="odber-text">Odebírat</span></button>
+  <p class="odber-chyba" id="odber-chyba" aria-live="polite"></p>
+</form>
+{{ end }}
