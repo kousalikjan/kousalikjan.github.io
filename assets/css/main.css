@@ -284,5 +284,11 @@ body:has(.dalsi-clanky) .paticka { padding-top: 1rem; }
   .o-mne { flex-direction: column; align-items: flex-start; gap: 1rem; }
   .o-mne-foto { width: 96px; height: 96px; }
   .obsah > .galerie { grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
-  .lb-predchozi, .lb-dalsi { display: none; }
+  /* na mobilu šipky a počítadlo dole pod fotkou, ať nezakrývají fotku */
+  .lb { padding-bottom: 4rem; }
+  .lb img { max-height: 76vh; }
+  .lb-predchozi, .lb-dalsi { top: auto; bottom: 0.4rem; transform: none; }
+  .lb-predchozi { left: calc(50% - 6rem); }
+  .lb-dalsi { right: calc(50% - 6rem); }
+  .lb-pocet { top: auto; left: 0; right: 0; bottom: 1.85rem; text-align: center; }
 }

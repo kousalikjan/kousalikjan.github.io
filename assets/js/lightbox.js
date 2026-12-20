@@ -1,4 +1,4 @@
-// Jednoduchý lightbox: klik na fotku ji zvětší, šipky/swipe listují všemi fotkami článku.
+// Jednoduchý lightbox: klik na fotku ji zvětší, šipky/swipe/ťuknutí na půlku fotky listují všemi fotkami článku.
 (function () {
   const odkazy = Array.from(document.querySelectorAll("a[data-lightbox]"));
   if (!odkazy.length) return;
@@ -53,6 +53,12 @@
   lb.querySelector(".lb-dalsi").addEventListener("click", () => ukaz(aktualni + 1));
   lb.addEventListener("click", (e) => {
     if (e.target === lb) zavri();
+  });
+  // ťuknutí na levou / pravou polovinu fotky = předchozí / další
+  img.addEventListener("click", (e) => {
+    if (odkazy.length < 2) return;
+    const r = img.getBoundingClientRect();
+    ukaz(aktualni + (e.clientX < r.left + r.width / 2 ? -1 : 1));
   });
 
   document.addEventListener("keydown", (e) => {

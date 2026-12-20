@@ -4,6 +4,10 @@ date: 2026-11-21
 popis: "Krátké shrnutí, které se ukáže na kartičce na úvodní stránce."
 cover: obalka.jpg
 stitky: ["ukázka"]
+# Popisky fotek v galerii (ukážou se po rozkliknutí fotky)
+resources:
+  - src: "galerie/01-rano.jpg"
+    title: "Ráno v mlze"
 ---
 
 Tohle je ukázkový článek, na kterém je vidět, jak všechno funguje. Až napíšeš první vlastní, tuhle složku klidně smaž.

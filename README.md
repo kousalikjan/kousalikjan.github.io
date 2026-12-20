@@ -20,6 +20,7 @@ hugo new clanky/japonsko-2026      # vytvoří content/clanky/japonsko-2026/inde
 | Fotku do textu s popiskem | `![Popisek pod fotkou](fotka.jpg)` |
 | Galerii ze všech fotek ve složce | `{{< galerie >}}` |
 | Galerii jen z podsložky `galerie/` | `{{< galerie "galerie/*" >}}` |
+| Popisek k fotce v galerii | v hlavičce `resources:` → `- src: "galerie/fotka.jpg"` a `title: "Popisek"` (viz ukázkový článek) |
 | Obálku článku (velká fotka nahoře + kartička) | v hlavičce `cover: fotka.jpg` |
 | Štítky | v hlavičce `stitky: ["Japonsko", "Asie"]` |
 | Text na kartičku na úvodu | v hlavičce `popis: "..."` |
