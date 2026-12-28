@@ -1,6 +1,6 @@
 ---
 title: "Kia ora!"
-date: 2026-12-07T10:35:01+13:00
+date: 2026-12-28T10:35:01+13:00
 draft: false
 popis: "Jak vypadaly naše první dny na Zélandu a co všechno nás potkalo při hledání auta?"
 cover: "galerie/palma.jpg"
@@ -9,7 +9,7 @@ resources:
   - src: "galerie/obchod.jpg"
     title: "Spousta věcí je tady fakt velkých, hlavně obchody a silnice."
   - src: "galerie/cesta.jpg"
-    title: "I takhle může vypadat cesta ve velkém městě."
+    title: "I takhle může vypadat park ve velkém městě."
   - src: "galerie/palma.jpg"
     title: "Můj nový oblíbený strom."
 ---
