@@ -18,11 +18,11 @@
       {{ $img := . | images.Filter images.AutoOrient }}
       {{ $velky := $img.Fit "2000x2000 webp" }}
       {{ $stredni := $img.Fit "1100x1100 webp" }}
-      <figure class="obalka-clanku">
+      <!-- <figure class="obalka-clanku">
         <a href="{{ $velky.RelPermalink }}" data-lightbox data-w="{{ $velky.Width }}" data-h="{{ $velky.Height }}">
           <img src="{{ $stredni.RelPermalink }}" srcset="{{ $stredni.RelPermalink }} 1100w, {{ $velky.RelPermalink }} 2000w" sizes="(max-width: 960px) 100vw, 960px" width="{{ $stredni.Width }}" height="{{ $stredni.Height }}" alt="">
         </a>
-      </figure>
+      </figure> -->
     {{ end }}
   {{ end }}
 
