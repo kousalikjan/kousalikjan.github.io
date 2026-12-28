@@ -1,7 +1,7 @@
 ---
 title: "Kia ora!"
 date: 2026-12-07T10:35:01+13:00
-draft: true
+draft: false
 popis: "Jak vypadaly naše první dny na Zélandu a co všechno nás potkalo při hledání auta?"
 cover: "galerie/palma.jpg"
 stitky: [Nový Zéland]
