@@ -256,6 +256,55 @@ body:has(.dalsi-clanky) .paticka { padding-top: 1rem; }
 .dalsi-clanky span { display: block; font-family: var(--pismo-ui); font-size: 0.8rem; color: var(--tlumeny); margin-bottom: 0.2rem; }
 .dalsi-clanky .starsi { margin-left: auto; text-align: right; }
 
+/* ===== Komentáře ===== */
+.komentare { max-width: var(--sirka); margin: 3.5rem auto 0; }
+.komentare h2 { font-size: 1.6rem; line-height: 1.3; margin: 0 0 1.25rem; }
+.komentare-stav { margin: 0 0 2rem; color: var(--tlumeny); font-size: 1rem; }
+.komentare-list { list-style: none; margin: 0 0 2.5rem; padding: 0; }
+.komentar + .komentar { margin-top: 1.75rem; }
+.komentar-hlavicka { margin: 0; font-family: var(--pismo-ui); font-size: 0.9rem; }
+.komentar-datum { color: var(--tlumeny); }
+.komentar-text { margin: 0.2rem 0 0; font-size: 1rem; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
+.komentar-odpoved { margin: 0.9rem 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--stitek); }
+
+/* formulář jako kartička – stejná jako kartičky článků, aby se odlišil od komentářů */
+.komentar-form {
+  display: grid; gap: 0.9rem;
+  padding: 1.5rem 1.5rem 1.6rem;
+  background: var(--karta); border-radius: 10px; box-shadow: var(--stin);
+  font-family: var(--pismo-ui); font-size: 0.95rem;
+}
+.komentar-form h3 { margin: 0 0 0.1rem; font-family: var(--pismo); font-size: 1.2rem; line-height: 1.3; }
+.komentar-pole { display: grid; gap: 0.3rem; }
+.komentar-pole label { color: var(--tlumeny); font-size: 0.85rem; }
+.komentar-jmeno { max-width: 18rem; }
+.komentar-form input[type="text"], .komentar-form textarea {
+  width: 100%; padding: 0.5rem 0.7rem;
+  font: inherit; color: var(--text); background: var(--pozadi);
+  border: 1px solid var(--linka); border-radius: 6px;
+}
+.komentar-form textarea { resize: vertical; min-height: 6.5rem; line-height: 1.5; }
+.komentar-form input[type="text"]:focus, .komentar-form textarea:focus { outline: 0; border-color: var(--akcent); }
+.komentar-form [aria-invalid="true"] { border-color: var(--akcent); }
+.komentar-odeslat { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.komentar-form button {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  font: inherit; color: var(--pozadi); background: var(--akcent);
+  border: 0; border-radius: 6px; cursor: pointer;
+}
+.komentar-form button:hover { opacity: 0.88; }
+.komentar-form button:disabled { cursor: default; }
+.komentar-form.odesila .odber-kolecko { display: inline-block; }
+/* tmavý režim: stín na tmavém pozadí není vidět, kartičku a pole proto vymezí okraje */
+:root[data-theme="dark"] .komentar-form { background: #262420; border: 1px solid #3a3630; }
+:root[data-theme="dark"] .komentar-form input[type="text"],
+:root[data-theme="dark"] .komentar-form textarea { background: #1b1a18; border-color: #4a453d; }
+:root[data-theme="dark"] .komentar-odpoved { border-left-color: #4a453d; }
+:root[data-theme="dark"] .odber input[type="email"] { border-color: #4a453d; }
+.komentar-zprava { margin: 0; }
+.komentar-zprava.chyba { color: var(--akcent); }
+
 /* ===== Lightbox (zvětšená fotka) ===== */
 .lb {
   position: fixed; inset: 0; z-index: 100;

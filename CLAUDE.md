@@ -13,11 +13,12 @@
 - Články = page bundles v `content/clanky/<nazev>/index.md` + fotky vedle; galerie shortcode `galerie`, lightbox ve vanilla JS
 - Taxonomie jen štítky (`stitky`), jen čeština
 - Statistiky: GoatCounter (`params.goatcounter` v hugo.toml), písmo Literata přes Bunny Fonts
-- Odběr: formulář v patičce (`_partials/odber.html`, `assets/js/odber.js`), e-maily do Google Tabulky přes Apps Script (`params.odber`), rozesílání ručně přes Resend Broadcasts z conejdal.cz (v DNS jsou kvůli Resendu záznamy `send`, `resend._domainkey` a `_dmarc` – nemazat)
+- Odběr: formulář v patičce (`_partials/odber.html`, `assets/js/odber.js`), e-maily do Google Tabulky přes Apps Script (`params.skript`, kód v `scripts/apps-script.gs`), rozesílání ručně přes Resend Broadcasts z conejdal.cz (v DNS jsou kvůli Resendu záznamy `send`, `resend._domainkey` a `_dmarc` – nemazat)
+- Komentáře: pod článkem (`_partials/komentare.html`, `assets/js/komentare.js`), list „Komentáře“ ve stejné tabulce přes stejný Apps Script; zveřejní se hned, mazání = smazat řádek, odpověď = sloupec „Moje odpověď“ (1 úroveň, jméno z `params.autor`); bez e-mailu; vypnutí v článku `komentare: false`
 - Design: maximálně jednoduchý, bez složitých menu; žádná kurzíva ani efektní animace v UI
 - Patička: jen formulář k odběru (bez copyrightu); na článcích jen jedna oddělovací čára
 - Favicon: palma z Lucide (ISC) ve `static/favicon.svg` + `static/apple-touch-icon.png`
 ## Pravidla práce
 - Nikdy necommitovat ani nepushovat bez výslovného pokynu
 - Před každým commitem/pushem spustit `./scripts/zmensi-fotky.sh` (ImageMagick z Homebrew) a zkontrolovat `git status`
-- Rozpracované články (např. `content/clanky/zeland-1/`) do commitu nepřidávat, pokud o to výslovně neřekne
+- Rozpracované články (`draft: true`, necommitnuté složky v `content/clanky/`) do commitu nepřidávat, pokud o to výslovně neřekne

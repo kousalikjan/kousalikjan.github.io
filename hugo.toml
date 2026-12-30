@@ -11,9 +11,11 @@ removePathAccents = true   # adresy bez diakritiky
   # Název účtu na GoatCounter (např. "mujblog" pro mujblog.goatcounter.com).
   # Dokud je prázdné, žádné měření se nevkládá.
   goatcounter = "conejdal"
-  # Adresa Google Apps Scriptu (končí na /exec), kam se ukládají e-maily z patičky.
-  # Dokud je prázdná, formulář k odběru se nezobrazuje.
-  odber = "https://script.google.com/macros/s/AKfycbyo5XJT47tPGlgvkTUCfOuinKJSC9_x3cT2QPPLeIz9SgCE34VnGzie1wxbX9FGCYEqpw/exec"
+  # Jméno, které se ukáže u tvých odpovědí na komentáře
+  autor = "Jan Kousalík"
+  # Adresa Google Apps Scriptu (končí na /exec) – ukládá e-maily k odběru a komentáře.
+  # Kód skriptu je v scripts/apps-script.gs. Dokud je prázdná, odběr ani komentáře se nezobrazují.
+  skript = "https://script.google.com/macros/s/AKfycbyo5XJT47tPGlgvkTUCfOuinKJSC9_x3cT2QPPLeIz9SgCE34VnGzie1wxbX9FGCYEqpw/exec"
 
 [taxonomies]
   stitek = "stitky"

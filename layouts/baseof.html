@@ -48,7 +48,7 @@
   </script>
   {{ $js := resources.Get "js/lightbox.js" | minify | fingerprint }}
   <script src="{{ $js.RelPermalink }}" defer></script>
-  {{ if site.Params.odber }}
+  {{ if site.Params.skript }}
     {{ $odber := resources.Get "js/odber.js" | minify | fingerprint }}
     <script src="{{ $odber.RelPermalink }}" defer></script>
   {{ end }}

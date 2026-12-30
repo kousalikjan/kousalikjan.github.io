@@ -31,6 +31,8 @@
   </div>
 </article>
 
+{{ partial "komentare.html" . }}
+
 {{/* Odkazy na předchozí a další článek */}}
 {{ $clanky := where site.RegularPages "Section" "clanky" }}
 {{ if or ($clanky.Next .) ($clanky.Prev .) }}

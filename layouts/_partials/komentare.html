@@ -1,0 +1,36 @@
+{{/* Komentáře pod článkem. Ukládají se do listu „Komentáře“ v Google Tabulce
+     přes Apps Script (`params.skript`). Zveřejní se hned; smazáním řádku zmizí.
+     V článku se dají vypnout v hlavičce: `komentare: false`. */}}
+{{ with site.Params.skript }}
+{{ if ne $.Params.komentare false }}
+<section class="komentare" data-skript="{{ . }}" data-clanek="{{ $.RelPermalink }}" data-autor="{{ site.Params.autor }}">
+  <h2>Otázky a komentáře</h2>
+  <div class="komentare-seznam" aria-live="polite">
+    <p class="komentare-stav">Načítám...</p>
+  </div>
+
+  <form class="komentar-form" action="{{ . }}" method="post">
+    <h3>Chceš něco napsat?</h3>
+    <div class="komentar-pole komentar-jmeno">
+      <label for="komentar-jmeno">Jméno</label>
+      <input type="text" name="jmeno" id="komentar-jmeno" maxlength="60" autocomplete="name" required>
+    </div>
+    <div class="komentar-pole">
+      <label for="komentar-text">Obsah</label>
+      <textarea name="text" id="komentar-text" maxlength="3000" rows="4" required></textarea>
+    </div>
+    <input type="hidden" name="typ" value="komentar">
+    <input type="hidden" name="clanek" value="{{ $.RelPermalink }}">
+    <input type="hidden" name="nazev" value="{{ $.Title }}">
+    {{/* past na roboty – člověk toto pole nevidí */}}
+    <input class="odber-past" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="komentar-odeslat">
+      <button type="submit"><span class="odber-kolecko" aria-hidden="true"></span><span class="komentar-tlacitko">Odeslat</span></button>
+      <p class="komentar-zprava" role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</section>
+{{ $js := resources.Get "js/komentare.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}
